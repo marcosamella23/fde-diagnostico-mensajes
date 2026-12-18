@@ -2,7 +2,7 @@
   {
     "id_mensaje": "MSG-0001",
     "descripcion": "Real: primer email, invitación a webinar",
-    "origen": "Mensaje real revisado a mano por un SDR (anonimizado). El prompt es un resumen de la ficha de la campaña, no el prompt original.",
+    "origen": "Mensaje real revisado a mano por el equipo (anonimizado). El prompt es un resumen de la ficha de la campaña, no el prompt original.",
     "esperado": "datos_contacto",
     "revision_humana": "La idea y la primera línea están bien, pero el segundo párrafo usa un rol de otra empresa (el directorio de Sora Group) en vez de su empresa actual, Northway Travel.",
     "cliente": "conecta",
@@ -14,7 +14,7 @@
   {
     "id_mensaje": "MSG-0002",
     "descripcion": "Real: último follow up, invitación a evento",
-    "origen": "Mensaje real revisado a mano por un SDR (anonimizado). El prompt es un resumen de la ficha del evento, no el prompt original.",
+    "origen": "Mensaje real revisado a mano por el equipo (anonimizado). El prompt es un resumen de la ficha del evento, no el prompt original.",
     "esperado": "producto_modelo",
     "revision_humana": "El mensaje era para el contacto Nick Varga, pero la herramienta lo escribió otra vez para Elena, otra persona de la misma lista.",
     "cliente": "nubaria",
