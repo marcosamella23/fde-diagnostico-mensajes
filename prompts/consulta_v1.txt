@@ -1,0 +1,13 @@
+Mensaje a revisar
+- ID: {id_mensaje}
+- Cliente: {cliente}
+- Paso de la secuencia: {paso}
+
+Prompt de la campaña:
+{prompt_campania}
+
+Datos del contacto:
+{datos_contacto}
+
+Mensaje generado:
+{mensaje}
