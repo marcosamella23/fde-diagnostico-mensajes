@@ -1,0 +1,14 @@
+# Claves y configuración local
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Registros locales de cada ejecución
+registros/
+
+# Sistema
+.DS_Store
