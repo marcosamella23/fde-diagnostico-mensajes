@@ -6,10 +6,10 @@ Proyecto del curso Forward Deployed Engineer (Coderhouse). Es un caso real: para
 
 ## Cómo correrlo desde un clon limpio
 
-Requisitos: Python 3.9 o más nuevo (probado con 3.9 y 3.12).
+Requisitos: Python 3.9 o más nuevo (probado con 3.9 y 3.13).
 
 ```bash
-git clone <url-del-repo>
+git clone https://github.com/marcosamella23/fde-diagnostico-mensajes.git
 cd fde-diagnostico-mensajes
 python3 -m venv .venv
 source .venv/bin/activate          # en Windows: .venv\Scripts\activate
