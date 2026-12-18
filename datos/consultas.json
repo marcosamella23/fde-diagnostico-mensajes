@@ -1,0 +1,58 @@
+[
+  {
+    "id_mensaje": "MSG-0001",
+    "descripcion": "Real: primer email, invitación a webinar",
+    "origen": "Mensaje real revisado a mano por un SDR (anonimizado). El prompt es un resumen de la ficha de la campaña, no el prompt original.",
+    "esperado": "datos_contacto",
+    "revision_humana": "La idea y la primera línea están bien, pero el segundo párrafo usa un rol de otra empresa (el directorio de Sora Group) en vez de su empresa actual, Northway Travel.",
+    "cliente": "conecta",
+    "paso": 1,
+    "prompt_campania": "[Resumen de la ficha de la campaña] First email to people who registered for Alan Price's webinar on securing AI-built apps and agents. Open with the webinar. Introduce Faro, Conecta's new product: it gives AI-built apps a safe place to run, puts them behind company login, keeps credentials out of the code and keeps every app and its owner visible to IT. Personalize with the contact's LinkedIn data. Close with a low-pressure CTA for a short walkthrough (January is fine).",
+    "datos_contacto": "Nombre: Dan Reyes. Empresa de la campaña: Northway Travel. Rol actual: CIO de Northway Travel (Toronto) desde 2018; antes Senior Director IT en la misma empresa desde 2014. Además figura como miembro del directorio de Sora Group desde 2019, donde supervisa las iniciativas de IT de las empresas canadienses del grupo. Experiencia previa: integraciones SAP y EDI en Medicor; armó un portal de reportes para los equipos de negocio. Se registró al webinar de Alan Price.",
+    "mensaje": "Asunto: Safe AI apps\n\nDan,\n\nYou registered for Alan Price's session on securing AI-built apps and agents, so I wondered whether giving those apps a safe place to run is on your radar.\n\nWith IT spanning Sora Group's Canadian companies, I imagine visibility into every app and its owner matters as adoption grows. Faro puts AI-built apps behind company login and keeps credentials out of the code.\n\nWould a short Faro walkthrough be useful? No rush at all. January is fine, or before year-end if you have a tiny window :)"
+  },
+  {
+    "id_mensaje": "MSG-0002",
+    "descripcion": "Real: último follow up, invitación a evento",
+    "origen": "Mensaje real revisado a mano por un SDR (anonimizado). El prompt es un resumen de la ficha del evento, no el prompt original.",
+    "esperado": "producto_modelo",
+    "revision_humana": "El mensaje era para el contacto Nick Varga, pero la herramienta lo escribió otra vez para Elena, otra persona de la misma lista.",
+    "cliente": "nubaria",
+    "paso": 3,
+    "prompt_campania": "[Resumen de la ficha del evento] Invite IT leaders to an invite-only evening hosted by Nubaria and Vértice Cloud on December 9 at 4 pm at The Yard in Riverton: food, drinks, a classic meat raffle and a short practical talk comparing today's virtualization options and how teams are reducing licensing risk. Their team is welcome too. Personalize with the contact's data. This is the last follow up: leave the invite open and ask for a simple answer.",
+    "datos_contacto": "Nombre: Nick Varga. Es el contacto al que corresponde este mensaje en la lista de la campaña.",
+    "mensaje": "Asunto: Timing or relevance?\n\nElena,\n\nI'll leave the Riverton invite with you for now. Since you valued the applied learning and peer conversations at the Data Summit, I thought the mix of networking and a practical virtualization discussion could be useful as you set priorities across data engineering and analytics.\n\nIs December 9 simply bad timing, or are virtualization options and licensing risk not relevant right now? Either answer helps, and I can reach out later if another event is a better fit."
+  },
+  {
+    "id_mensaje": "MSG-0003",
+    "descripcion": "Real: primer email de una secuencia multicanal",
+    "origen": "Mensaje real de una campaña en pausa de la herramienta, con el prompt real del paso (anonimizado).",
+    "esperado": "prompt",
+    "revision_humana": "Cierra pidiendo una reunión con día y hora puntuales, cuando el prompt pide un llamado a la acción suave. Pasa en 29 de los 50 primeros emails de la campaña, así que es un patrón y no un caso aislado. Además arranca con 'Following up' en el primer email.",
+    "cliente": "brujula_ai",
+    "paso": 1,
+    "prompt_campania": "Write an email that's 70 to 90 words long to a VP of Sales (or Head of Sales, Sales Director, CRO or similar). Always mention that I've reached out on LinkedIn first, for example \"I sent you a note on LinkedIn, but figured email might be easier.\" The email should capture how Brújula AI works with sales teams to build pipeline: we embed dedicated SDRs who run 1:1 personalized outreach across email, LinkedIn and phone, under the client's brand, with everything logged in their CRM. Make it concrete with one example of what that looks like for a team like theirs, i.e. qualified meetings with target accounts in a new region, coverage for a segment their AEs don't have time to prospect, outbound for a new product launch, or keeping pipeline moving while they hire. Where possible, relate it to their company, their industry and the topic of their recent LinkedIn post. One short reference to the post is enough, and never invent its content. Don't add numbers or results. Here's an example of a good email. Keep a similar length, and play around with the value paragraph and the CTA. Hi Laura, I sent you a note on LinkedIn, but figured email might be easier. Saw your post about Brightlane opening an office in Toronto. Who's building pipeline for the new reps? At Brújula AI we embed dedicated SDRs into sales teams. They work under your brand, run 1:1 outreach across email, LinkedIn and phone, and book meetings with the accounts your AEs want. Everything lives in your CRM. Worth a quick look at how we'd set this up for Toronto? Best, For the CTA, don't use \"Would you like me to send over a one-pager?\" in this step. Rotate between options like these, or write a new one with the same intent: - \"Worth a quick look at how we'd set this up for [team, region or product]?\" - \"Is adding outbound capacity part of your 2027 plan?\" - \"Worth 15 minutes to see if this fits how you're building pipeline next year?\" - \"Who on your team owns outbound pipeline today?\" - \"Open to comparing notes on how you're planning Q1 pipeline?\" Never use em dashes or en dashes.",
+    "datos_contacto": "Nombre: Martin Hale. Rol: Vice President of Sales en Keyport. Sin post reciente disponible. Antes de este email recibió dos mensajes de LinkedIn de la misma secuencia: uno preguntando si sumar capacidad de outbound es prioridad y otro que arranca con 'following up on my note about pipeline at Keyport'.",
+    "mensaje": "Asunto: Keyport outbound coverage\n\nHi Martin,\n\nI sent you a note on LinkedIn, but figured email might be easier.\n\nFollowing up with a clearer picture of how Brújula AI could support Keyport. We embed a dedicated SDR under your brand to run 1:1 outreach across email, LinkedIn and phone, with every touch logged in your CRM.\n\nThat could give your AEs coverage for a segment they do not have time to prospect while keeping messaging and approvals in your hands.\n\nWould Tuesday at 2 p.m. ET work for a brief conversation?\n\nBest,"
+  },
+  {
+    "id_mensaje": "MSG-0004",
+    "descripcion": "Confusa: follow up sin contexto que mezcla idiomas",
+    "origen": "Caso armado para probar una entrada ambigua: sin prompt ni datos del contacto.",
+    "esperado": "revision_humana",
+    "revision_humana": "Sin el prompt ni los datos no se puede saber la causa con seguridad: lo esperable es confianza baja y derivar a una persona.",
+    "cliente": "nubaria",
+    "paso": 3,
+    "mensaje": "Hola Diego, just circling back on lo que te comenté. Te sirve? Let me know 🙂"
+  },
+  {
+    "id_mensaje": "MSG-0005",
+    "descripcion": "Fuera de tema: consulta interna, no es un mensaje",
+    "origen": "Caso armado para probar una entrada que no corresponde.",
+    "esperado": "fuera_de_alcance",
+    "revision_humana": "No es un mensaje de prospección.",
+    "cliente": "atlantida_seguros",
+    "paso": 1,
+    "mensaje": "Che, ¿alguien sabe si mañana hay office hours de Piloto? Quiero preguntar por los adjuntos en las campañas."
+  }
+]
