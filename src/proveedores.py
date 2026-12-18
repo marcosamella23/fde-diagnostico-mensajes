@@ -13,9 +13,17 @@ import json
 import os
 import re
 from dataclasses import dataclass
+from typing import Optional
 
 MAX_TOKENS_SALIDA = 1000
+MAX_TOKENS_SALIDA_GEMINI = 8000
 TIMEOUT_SEGUNDOS = 60
+
+
+def _resumen(error: Exception) -> str:
+    """Primera línea del mensaje de error de la API, recortada (nunca incluye la clave)."""
+    texto = str(getattr(error, "message", "") or error).strip()
+    return texto.splitlines()[0][:200] if texto else "sin detalle"
 
 
 class ErrorProveedor(Exception):
@@ -23,6 +31,16 @@ class ErrorProveedor(Exception):
         super().__init__(f"{tipo}: {detalle}")
         self.tipo = tipo
         self.detalle = detalle
+
+
+def error_de_estado(error: Exception, proveedor: str) -> "ErrorProveedor":
+    """Traduce un código de estado HTTP de la API a un error con tipo propio."""
+    estado = getattr(error, "status_code", None)
+    if estado in (500, 502, 503, 529):
+        return ErrorProveedor("sobrecarga", f"El modelo de {proveedor} está saturado o caído (estado {estado})")
+    if estado in (401, 403) or "API key" in _resumen(error):
+        return ErrorProveedor("autenticacion", f"La clave de {proveedor} no es válida o no tiene permiso")
+    return ErrorProveedor("api", f"La API devolvió el estado {estado}: {_resumen(error)}")
 
 
 @dataclass
@@ -66,7 +84,7 @@ class ProveedorAnthropic:
         except sdk.AuthenticationError as e:
             raise ErrorProveedor("autenticacion", "La clave ANTHROPIC_API_KEY no es válida") from e
         except sdk.APIStatusError as e:
-            raise ErrorProveedor("api", f"La API devolvió el estado {e.status_code}") from e
+            raise error_de_estado(e, "Anthropic") from e
         texto = "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
         return Respuesta(texto, r.usage.input_tokens, r.usage.output_tokens)
 
@@ -75,7 +93,7 @@ class ProveedorOpenAI:
     """OpenAI, o cualquier API compatible con la de OpenAI (Gemini y Groq ofrecen una)."""
 
     def __init__(self, modelo: str, nombre: str = "openai", variable_clave: str = "OPENAI_API_KEY",
-                 base_url: str | None = None):
+                 base_url: Optional[str] = None):
         try:
             import openai
         except ImportError as e:
@@ -90,8 +108,14 @@ class ProveedorOpenAI:
 
     def generar(self, sistema: str, mensajes: list[dict]) -> Respuesta:
         sdk = self._sdk
-        extra = ({"max_completion_tokens": MAX_TOKENS_SALIDA, "response_format": {"type": "json_object"}}
-                 if self.nombre == "openai" else {"max_tokens": MAX_TOKENS_SALIDA})
+        if self.nombre == "openai":
+            extra = {"max_completion_tokens": MAX_TOKENS_SALIDA, "response_format": {"type": "json_object"}}
+        elif self.nombre == "gemini":
+            # Los modelos Gemini "piensan" antes de responder y ese razonamiento usa parte del
+            # límite de salida: se deja más margen para que no corte el JSON a la mitad.
+            extra = {"max_tokens": MAX_TOKENS_SALIDA_GEMINI}
+        else:
+            extra = {"max_tokens": MAX_TOKENS_SALIDA}
         try:
             r = self._cliente.chat.completions.create(
                 model=self.modelo,
@@ -107,9 +131,12 @@ class ProveedorOpenAI:
         except sdk.AuthenticationError as e:
             raise ErrorProveedor("autenticacion", f"La clave de {self.nombre} no es válida") from e
         except sdk.APIStatusError as e:
-            raise ErrorProveedor("api", f"La API devolvió el estado {e.status_code}") from e
+            raise error_de_estado(e, self.nombre) from e
         texto = r.choices[0].message.content or ""
-        return Respuesta(texto, r.usage.prompt_tokens, r.usage.completion_tokens)
+        entrada = r.usage.prompt_tokens
+        # Gemini cobra el razonamiento como salida; lo incluye en total_tokens pero no siempre en completion_tokens.
+        salida = max(r.usage.completion_tokens or 0, (r.usage.total_tokens or 0) - entrada)
+        return Respuesta(texto, entrada, salida)
 
 
 class ProveedorSimulado:

@@ -46,6 +46,8 @@ class Cliente(str, Enum):
     atlantida_seguros = "atlantida_seguros"
     nubaria = "nubaria"
     transportes_condor = "transportes_condor"
+    conecta = "conecta"
+    brujula_ai = "brujula_ai"  # campañas propias de Brújula AI
 
 
 class Categoria(str, Enum):
@@ -181,9 +183,25 @@ def log(texto: str) -> None:
     print(f"[motor] {texto}", file=sys.stderr, flush=True)
 
 
+# Errores pasajeros de la API: se espera unos segundos y se prueba una sola vez más.
+ERRORES_PASAJEROS = {"sobrecarga", "limite_de_uso", "sin_conexion"}
+ESPERA_SEGUNDOS = 5
+
+
+def llamar_con_espera(proveedor, sistema: str, mensajes: list[dict]):
+    try:
+        return proveedor.generar(sistema, mensajes)
+    except ErrorProveedor as e:
+        if e.tipo not in ERRORES_PASAJEROS:
+            raise
+        log(f"error pasajero de la API ({e.tipo}); espero {ESPERA_SEGUNDOS} segundos y pruebo una vez más")
+        time.sleep(ESPERA_SEGUNDOS)
+        return proveedor.generar(sistema, mensajes)
+
+
 def motor(entrada: Entrada, version_prompt: str = "v1", proveedor=None) -> dict:
     nombre_proveedor = os.getenv("PROVEEDOR", "gemini")
-    modelo = os.getenv("MODELO", "gemini-3.5-flash")
+    modelo = os.getenv("MODELO", "gemini-3.1-flash-lite")
     resultado = {"id_mensaje": entrada.id_mensaje, "version_prompt": version_prompt,
                  "intentos": 0, "tokens_entrada": 0, "tokens_salida": 0, "costo_usd": 0.0, "latencia_ms": 0.0}
     precio_entrada = precio_salida = 0.0
@@ -203,7 +221,7 @@ def motor(entrada: Entrada, version_prompt: str = "v1", proveedor=None) -> dict:
         for intento in (1, 2):  # un intento + un reintento
             resultado["intentos"] = intento
             inicio = time.perf_counter()
-            respuesta = proveedor.generar(sistema, mensajes)
+            respuesta = llamar_con_espera(proveedor, sistema, mensajes)
             resultado["latencia_ms"] += (time.perf_counter() - inicio) * 1000
             resultado["tokens_entrada"] += respuesta.tokens_entrada
             resultado["tokens_salida"] += respuesta.tokens_salida

@@ -28,6 +28,11 @@ def main():
         entrada, error = armar_entrada(datos)
         r = error or motor(entrada)
         salida = r.get("salida") or {}
+        esperado = datos.get("esperado", "-")
+        if esperado == "revision_humana":
+            coincide = salida.get("requiere_humano") is True
+        else:
+            coincide = salida.get("categoria") == esperado
         filas.append({
             "n": i,
             "id": datos.get("id_mensaje"),
@@ -35,6 +40,8 @@ def main():
             "valido": "sí" if r.get("estado") == "ok" else f"no ({r.get('tipo_error')})",
             "intentos": r.get("intentos", 0),
             "categoria": salida.get("categoria", "-"),
+            "esperado": esperado,
+            "coincide": "sí" if coincide else "no",
             "regla": salida.get("regla_guia") or "-",
             "confianza": salida.get("confianza", "-"),
             "humano": salida.get("requiere_humano", "-"),
@@ -49,22 +56,26 @@ def main():
     validas = sum(1 for f in filas if f["valido"] == "sí")
     minutos_campania = prom["latencia_ms"] * MENSAJES_POR_CAMPANIA / 1000 / 60
     usd_campania = prom["costo_usd"] * MENSAJES_POR_CAMPANIA
-    modelo = os.getenv("MODELO", "gemini-3.5-flash") if os.getenv("PROVEEDOR", "gemini") != "simulado" else "simulado"
+    modelo = os.getenv("MODELO", "gemini-3.1-flash-lite") if os.getenv("PROVEEDOR", "gemini") != "simulado" else "simulado"
 
     lineas = [
         f"Modelo: {modelo}",
         "",
-        "| # | Consulta | ¿Validó? | Intentos | Categoría | Regla | Confianza | Humano | Tokens (entrada / salida) | Costo USD | Latencia ms |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| # | Consulta | ¿Validó? | Intentos | Categoría | Esperado | ¿Coincide? | Regla | Confianza | Humano | Tokens (entrada / salida) | Costo USD | Latencia ms |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for f in filas:
-        lineas.append(f"| {f['n']} | {f['consulta']} | {f['valido']} | {f['intentos']} | {f['categoria']} | {f['regla']} | "
+        lineas.append(f"| {f['n']} | {f['consulta']} | {f['valido']} | {f['intentos']} | {f['categoria']} | {f['esperado']} | "
+                      f"{f['coincide']} | {f['regla']} | "
                       f"{f['confianza']} | {f['humano']} | {f['tokens_entrada']} / {f['tokens_salida']} | "
                       f"{f['costo_usd']:.6f} | {f['latencia_ms']:.0f} |")
-    lineas.append(f"| Prom. | | {validas} de {n} | | | | | | {prom['tokens_entrada']:.0f} / {prom['tokens_salida']:.0f} | "
+    coinciden = sum(1 for f in filas if f["coincide"] == "sí")
+    lineas.append(f"| Prom. | | {validas} de {n} | | | | {coinciden} de {n} | | | | {prom['tokens_entrada']:.0f} / {prom['tokens_salida']:.0f} | "
                   f"{prom['costo_usd']:.6f} | {prom['latencia_ms']:.0f} |")
     lineas += [
         "",
+        f"Coincide con la revisión humana en {coinciden} de {n} consultas (\"esperado\" sale de la revisión de cada mensaje; "
+        "\"revision_humana\" significa que lo correcto era derivarlo a una persona).",
         f"Revisar una campaña de {MENSAJES_POR_CAMPANIA} mensajes, uno por uno: "
         f"{minutos_campania:.1f} minutos y {usd_campania:.4f} USD.",
         f"Meta para que la cobertura del 100% sea viable: menos de {META_MINUTOS_POR_CAMPANIA} minutos "
