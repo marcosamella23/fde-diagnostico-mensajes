@@ -1,0 +1,33 @@
+[motor] intento 1: la salida no cumplió el contrato en: categoria (Input should be 'prompt', 'datos_contacto', 'buena_practica', 'producto_modelo', 'ninguna' or 'fuera_de_alcance'), regla_guia (String should match pattern '^R(0[1-9]|1[0-8])$'), confianza (Input should be less than or equal to 1)
+[motor] reintentando una vez con el detalle del error
+[motor] intento 2: la salida no cumplió el contrato en: categoria (Input should be 'prompt', 'datos_contacto', 'buena_practica', 'producto_modelo', 'ninguna' or 'fuera_de_alcance'), regla_guia (String should match pattern '^R(0[1-9]|1[0-8])$'), confianza (Input should be less than or equal to 1)
+{
+  "id_mensaje": "MSG-0004",
+  "version_prompt": "v0",
+  "intentos": 2,
+  "tokens_entrada": 610,
+  "tokens_salida": 126,
+  "costo_usd": 0.0,
+  "latencia_ms": 0.1,
+  "modelo": "simulado",
+  "estado": "error",
+  "tipo_error": "salida_invalida",
+  "detalle": "La salida no cumplió el contrato después del reintento; se deriva a revisión humana",
+  "campos_fallidos": [
+    {
+      "campo": "categoria",
+      "regla": "Input should be 'prompt', 'datos_contacto', 'buena_practica', 'producto_modelo', 'ninguna' or 'fuera_de_alcance'",
+      "valor_recibido": "Personalización forzada"
+    },
+    {
+      "campo": "regla_guia",
+      "regla": "String should match pattern '^R(0[1-9]|1[0-8])$'",
+      "valor_recibido": "no resumir el perfil"
+    },
+    {
+      "campo": "confianza",
+      "regla": "Input should be less than or equal to 1",
+      "valor_recibido": 85
+    }
+  ]
+}

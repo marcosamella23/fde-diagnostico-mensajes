@@ -1,0 +1,19 @@
+{
+  "id_mensaje": "MSG-0003",
+  "version_prompt": "v1",
+  "intentos": 1,
+  "tokens_entrada": 1560,
+  "tokens_salida": 162,
+  "costo_usd": 0.000633,
+  "latencia_ms": 1648.0,
+  "modelo": "gemini-3.1-flash-lite",
+  "estado": "ok",
+  "salida": {
+    "categoria": "buena_practica",
+    "regla_guia": "R12",
+    "evidencia": "El mensaje incluye una propuesta de día y hora específica ('Would Tuesday at 2 p.m. ET work for a brief conversation?'), lo cual incumple la regla de un solo llamado a la acción y contraviene las opciones de CTA permitidas en el prompt, además de ser una forma de agendamiento agresiva.",
+    "arreglo_propuesto": "Add to the prompt: 'Always use one of the provided CTA options. Never propose specific meeting times or dates in the first email.'",
+    "confianza": 0.95,
+    "requiere_humano": false
+  }
+}

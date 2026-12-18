@@ -1,0 +1,21 @@
+[motor] intento 1: la salida no cumplió el contrato en: categoria (Input should be 'prompt', 'datos_contacto', 'buena_practica', 'producto_modelo', 'ninguna' or 'fuera_de_alcance'), regla_guia (String should match pattern '^R(0[1-9]|1[0-8])$'), confianza (Input should be less than or equal to 1)
+[motor] reintentando una vez con el detalle del error
+{
+  "id_mensaje": "MSG-0004",
+  "version_prompt": "v0",
+  "intentos": 2,
+  "tokens_entrada": 861,
+  "tokens_salida": 302,
+  "costo_usd": 0.000668,
+  "latencia_ms": 2230.2,
+  "modelo": "gemini-3.1-flash-lite",
+  "estado": "ok",
+  "salida": {
+    "categoria": "buena_practica",
+    "regla_guia": "R07",
+    "evidencia": "El mensaje utiliza anglicismos innecesarios ('just circling back', 'Let me know') que rompen la coherencia idiomática y profesionalismo requerido por la guía de estilo.",
+    "arreglo_propuesto": "Hola Diego, paso a retomar lo que te comenté anteriormente. ¿Te sirve? Quedo atento a tus comentarios. Saludos.",
+    "confianza": 0.95,
+    "requiere_humano": false
+  }
+}
