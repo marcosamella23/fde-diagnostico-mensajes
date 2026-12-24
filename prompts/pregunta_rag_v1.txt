@@ -1,0 +1,5 @@
+FRAGMENTOS RECUPERADOS (lo único que podés usar):
+
+{fragmentos}
+
+PREGUNTA: {pregunta}
