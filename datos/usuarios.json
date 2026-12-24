@@ -1,0 +1,5 @@
+{
+  "tomas": {"nombre": "Tomás", "rol": "sdr", "clientes": ["nubaria", "brujula_ai"]},
+  "carla": {"nombre": "Carla", "rol": "team_lead", "clientes": "todos"},
+  "ivan": {"nombre": "Iván", "rol": "producto", "clientes": "todos"}
+}

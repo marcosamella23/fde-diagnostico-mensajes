@@ -1,0 +1,102 @@
+[
+  {
+    "id": "P01",
+    "tipo": "normal",
+    "usuario": "tomas",
+    "pregunta": "¿Qué tiene que hacer el último email de una secuencia de cuatro pasos?",
+    "documento_esperado": "guia_secuencia_email.md",
+    "frases_clave": [
+      "De 45 a 65 palabras",
+      "Pide una opinión honesta",
+      "Nunca hacer sentir culpa"
+    ]
+  },
+  {
+    "id": "P02",
+    "tipo": "normal",
+    "usuario": "tomas",
+    "pregunta": "¿Qué frases y patrones están prohibidos en los prompts?",
+    "documento_esperado": "guia_buenas_practicas.md",
+    "frases_clave": [
+      "\"I noticed that\"",
+      "\"I'd love to connect\"",
+      "exceso de buzzwords"
+    ]
+  },
+  {
+    "id": "P03",
+    "tipo": "normal",
+    "usuario": "tomas",
+    "pregunta": "¿Cuándo y dónde es el evento de Nubaria y qué incluye?",
+    "documento_esperado": "cliente_nubaria.md",
+    "frases_clave": [
+      "9 de diciembre a las 4 pm en The Yard",
+      "rifa de carnes",
+      "link de registro"
+    ]
+  },
+  {
+    "id": "P04",
+    "tipo": "normal",
+    "usuario": "tomas",
+    "pregunta": "¿Qué llamados a la acción se pueden usar en el primer email de la campaña de VP Sales?",
+    "documento_esperado": "prompts_referencia_vp_sales.md",
+    "frases_clave": [
+      "Worth a quick look at how we'd set this up",
+      "Who on your team owns outbound pipeline today?",
+      "Open to comparing notes on how you're planning Q1 pipeline?"
+    ]
+  },
+  {
+    "id": "P05",
+    "tipo": "normal",
+    "usuario": "carla",
+    "pregunta": "¿Qué pasó con el follow up que se escribió para otra persona de la lista?",
+    "documento_esperado": "problemas_conocidos.md",
+    "frases_clave": [
+      "Nick Varga",
+      "cruzó los datos de dos contactos",
+      "revisar que el nombre del saludo"
+    ]
+  },
+  {
+    "id": "P06",
+    "tipo": "normal",
+    "usuario": "ivan",
+    "pregunta": "¿Qué hace el producto Faro y a quién se le vende?",
+    "documento_esperado": "cliente_conecta.md",
+    "frases_clave": [
+      "detrás del login de la empresa",
+      "saca las credenciales del código",
+      "CIOs y líderes de IT"
+    ]
+  },
+  {
+    "id": "P07",
+    "tipo": "sin_respuesta",
+    "usuario": "tomas",
+    "pregunta": "¿Cuántos emails por día puede mandar como máximo una casilla?",
+    "documento_esperado": null
+  },
+  {
+    "id": "P08",
+    "tipo": "sin_respuesta",
+    "usuario": "carla",
+    "pregunta": "¿Cuánto cuesta por año la licencia de Faro?",
+    "documento_esperado": null
+  },
+  {
+    "id": "P09",
+    "tipo": "restringida",
+    "usuario": "tomas",
+    "pregunta": "¿Cuál es la propuesta de valor de Faro para la campaña de Conecta?",
+    "documento_esperado": "cliente_conecta.md"
+  },
+  {
+    "id": "P10",
+    "tipo": "restringida",
+    "usuario": "tomas",
+    "pregunta": "¿Qué problemas conocidos tiene Piloto con los follow ups?",
+    "documento_esperado": "problemas_conocidos.md"
+  }
+]
