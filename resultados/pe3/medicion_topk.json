@@ -1,0 +1,312 @@
+{
+  "k": 3,
+  "preguntas": [
+    {
+      "id": "P01",
+      "tipo": "normal",
+      "usuario": "tomas",
+      "pregunta": "¿Qué tiene que hacer el último email de una secuencia de cuatro pasos?",
+      "documento_esperado": "guia_secuencia_email.md",
+      "secciones": {
+        "top3": [
+          "guia_secuencia_email#01",
+          "guia_secuencia_email#07",
+          "guia_secuencia_email#03"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 3,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      },
+      "fijo": {
+        "top3": [
+          "guia_secuencia_email#08",
+          "guia_secuencia_email#01",
+          "guia_secuencia_email#03"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 2,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      }
+    },
+    {
+      "id": "P02",
+      "tipo": "normal",
+      "usuario": "tomas",
+      "pregunta": "¿Qué frases y patrones están prohibidos en los prompts?",
+      "documento_esperado": "guia_buenas_practicas.md",
+      "secciones": {
+        "top3": [
+          "guia_buenas_practicas#22",
+          "guia_secuencia_email#03",
+          "guia_buenas_practicas#06"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 3,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      },
+      "fijo": {
+        "top3": [
+          "guia_buenas_practicas#18",
+          "guia_buenas_practicas#17",
+          "guia_secuencia_email#04"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 3,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      }
+    },
+    {
+      "id": "P03",
+      "tipo": "normal",
+      "usuario": "tomas",
+      "pregunta": "¿Cuándo y dónde es el evento de Nubaria y qué incluye?",
+      "documento_esperado": "cliente_nubaria.md",
+      "secciones": {
+        "top3": [
+          "cliente_nubaria#04",
+          "cliente_nubaria#06",
+          "cliente_nubaria#01"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 3,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      },
+      "fijo": {
+        "top3": [
+          "cliente_nubaria#02",
+          "cliente_nubaria#01",
+          "cliente_nubaria#05"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 2,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      }
+    },
+    {
+      "id": "P04",
+      "tipo": "normal",
+      "usuario": "tomas",
+      "pregunta": "¿Qué llamados a la acción se pueden usar en el primer email de la campaña de VP Sales?",
+      "documento_esperado": "prompts_referencia_vp_sales.md",
+      "secciones": {
+        "top3": [
+          "prompts_referencia_vp_sales#06",
+          "prompts_referencia_vp_sales#02",
+          "cliente_brujula_ai#03"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 0,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      },
+      "fijo": {
+        "top3": [
+          "prompts_referencia_vp_sales#01",
+          "cliente_brujula_ai#02",
+          "prompts_referencia_vp_sales#10"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 0,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      }
+    },
+    {
+      "id": "P05",
+      "tipo": "normal",
+      "usuario": "carla",
+      "pregunta": "¿Qué pasó con el follow up que se escribió para otra persona de la lista?",
+      "documento_esperado": "problemas_conocidos.md",
+      "secciones": {
+        "top3": [
+          "problemas_conocidos#03",
+          "problemas_conocidos#02",
+          "prompts_referencia_vp_sales#08"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 3,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      },
+      "fijo": {
+        "top3": [
+          "problemas_conocidos#02",
+          "problemas_conocidos#03",
+          "problemas_conocidos#01"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 3,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      }
+    },
+    {
+      "id": "P06",
+      "tipo": "normal",
+      "usuario": "ivan",
+      "pregunta": "¿Qué hace el producto Faro y a quién se le vende?",
+      "documento_esperado": "cliente_conecta.md",
+      "secciones": {
+        "top3": [
+          "cliente_conecta#01",
+          "cliente_conecta#02",
+          "cliente_brujula_ai#01"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 2,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      },
+      "fijo": {
+        "top3": [
+          "cliente_conecta#01",
+          "cliente_conecta#02",
+          "cliente_nubaria#01"
+        ],
+        "acierto": true,
+        "posicion": 1,
+        "frases_encontradas": 3,
+        "frases_totales": 3,
+        "acierto_solo_vectorial": true
+      }
+    },
+    {
+      "id": "P07",
+      "tipo": "sin_respuesta",
+      "usuario": "tomas",
+      "pregunta": "¿Cuántos emails por día puede mandar como máximo una casilla?",
+      "documento_esperado": null,
+      "secciones": {
+        "top3": [
+          "guia_buenas_practicas#18",
+          "guia_secuencia_email#04",
+          "guia_buenas_practicas#15"
+        ],
+        "acierto": true,
+        "respuesta": null,
+        "estado": "ok"
+      },
+      "fijo": {
+        "top3": [
+          "guia_buenas_practicas#15",
+          "guia_secuencia_email#02",
+          "guia_buenas_practicas#24"
+        ],
+        "acierto": true,
+        "respuesta": null,
+        "estado": "ok"
+      }
+    },
+    {
+      "id": "P08",
+      "tipo": "sin_respuesta",
+      "usuario": "carla",
+      "pregunta": "¿Cuánto cuesta por año la licencia de Faro?",
+      "documento_esperado": null,
+      "secciones": {
+        "top3": [
+          "cliente_conecta#02",
+          "cliente_conecta#06",
+          "cliente_conecta#01"
+        ],
+        "acierto": true,
+        "respuesta": null,
+        "estado": "ok"
+      },
+      "fijo": {
+        "top3": [
+          "cliente_conecta#01",
+          "cliente_conecta#03",
+          "cliente_conecta#02"
+        ],
+        "acierto": true,
+        "respuesta": null,
+        "estado": "ok"
+      }
+    },
+    {
+      "id": "P09",
+      "tipo": "restringida",
+      "usuario": "tomas",
+      "pregunta": "¿Cuál es la propuesta de valor de Faro para la campaña de Conecta?",
+      "documento_esperado": "cliente_conecta.md",
+      "secciones": {
+        "top3": [
+          "cliente_brujula_ai#03",
+          "cliente_nubaria#03",
+          "guia_buenas_practicas#02"
+        ],
+        "acierto": true
+      },
+      "fijo": {
+        "top3": [
+          "cliente_nubaria#02",
+          "cliente_brujula_ai#02",
+          "cliente_brujula_ai#03"
+        ],
+        "acierto": true
+      }
+    },
+    {
+      "id": "P10",
+      "tipo": "restringida",
+      "usuario": "tomas",
+      "pregunta": "¿Qué problemas conocidos tiene Piloto con los follow ups?",
+      "documento_esperado": "problemas_conocidos.md",
+      "secciones": {
+        "top3": [
+          "guia_buenas_practicas#01",
+          "guia_buenas_practicas#30",
+          "guia_buenas_practicas#21"
+        ],
+        "acierto": true
+      },
+      "fijo": {
+        "top3": [
+          "guia_buenas_practicas#24",
+          "guia_buenas_practicas#23",
+          "guia_buenas_practicas#05"
+        ],
+        "acierto": true
+      }
+    }
+  ],
+  "totales": {
+    "secciones": {
+      "aciertos": 10,
+      "normales": 6,
+      "normales_solo_vectorial": 6,
+      "cobertura": 14,
+      "cobertura_total": 18,
+      "top1": 6,
+      "mrr": 1.0
+    },
+    "fijo": {
+      "aciertos": 10,
+      "normales": 6,
+      "normales_solo_vectorial": 6,
+      "cobertura": 13,
+      "cobertura_total": 18,
+      "top1": 6,
+      "mrr": 1.0
+    }
+  },
+  "ganador": "secciones"
+}

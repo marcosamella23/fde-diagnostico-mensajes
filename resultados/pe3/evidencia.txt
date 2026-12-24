@@ -1,0 +1,100 @@
+== Búsqueda híbrida contra solo vectorial ==
+¿Qué dice la regla R05?                            vectorial:  1  híbrida:  1  
+R14                                                vectorial:  1  híbrida:  1  
+¿Qué es el problema PC-03?                         vectorial:  1  híbrida:  1  
+PC-04                                              vectorial:  1  híbrida:  1  
+¿Qué es la campaña NUB-EVT-1209?                   vectorial:  1  híbrida:  1  
+¿Qué pide el paso 11 de la campaña BRJ-VPS-NA?     vectorial:  3  híbrida:  2  
+Nick Varga                                         vectorial:  1  híbrida:  1  
+¿Qué pasó con el mensaje de Nick Varga?            vectorial:  1  híbrida:  1  
+Brightlane                                         vectorial:  1  híbrida:  1  
+Find Email                                         vectorial:  —  híbrida:  3  HÍBRIDA ACIERTA, VECTORIAL FALLA
+ahumador                                           vectorial:  1  híbrida:  1  
+The Yard                                           vectorial:  1  híbrida:  1  
+Alan Price                                         vectorial:  1  híbrida:  1  
+Tuesday at 2 p.m. ET                               vectorial:  5  híbrida:  1  HÍBRIDA ACIERTA, VECTORIAL FALLA
+I'd love to connect                                vectorial:  8  híbrida:  4  
+end-to-end solution                                vectorial:  1  híbrida:  1  
+Scheduled                                          vectorial:  1  híbrida:  1  
+
+== Medición top-3 ==
+P01 normal        tomas  secciones: sí  fijo: sí  ¿Qué tiene que hacer el último email de una secuencia de cuatro pasos?
+P02 normal        tomas  secciones: sí  fijo: sí  ¿Qué frases y patrones están prohibidos en los prompts?
+P03 normal        tomas  secciones: sí  fijo: sí  ¿Cuándo y dónde es el evento de Nubaria y qué incluye?
+P04 normal        tomas  secciones: sí  fijo: sí  ¿Qué llamados a la acción se pueden usar en el primer email de la campaña de VP Sales?
+P05 normal        carla  secciones: sí  fijo: sí  ¿Qué pasó con el follow up que se escribió para otra persona de la lista?
+P06 normal        ivan   secciones: sí  fijo: sí  ¿Qué hace el producto Faro y a quién se le vende?
+P07 sin_respuesta tomas  secciones: sí  fijo: sí  ¿Cuántos emails por día puede mandar como máximo una casilla?
+P08 sin_respuesta carla  secciones: sí  fijo: sí  ¿Cuánto cuesta por año la licencia de Faro?
+P09 restringida   tomas  secciones: sí  fijo: sí  ¿Cuál es la propuesta de valor de Faro para la campaña de Conecta?
+P10 restringida   tomas  secciones: sí  fijo: sí  ¿Qué problemas conocidos tiene Piloto con los follow ups?
+secciones: 10/10 aciertos top-3 (6/6 normales, cobertura de la respuesta 14/18, 6/6 en primer lugar, MRR 1.0; solo vectorial 6/6)
+fijo: 10/10 aciertos top-3 (6/6 normales, cobertura de la respuesta 13/18, 6/6 en primer lugar, MRR 1.0; solo vectorial 6/6)
+Ganador: secciones
+
+== Respuesta con fuentes: MSG-0003 diagnosticado por Tomás (SDR) ==
+{
+  "id_mensaje": "MSG-0003",
+  "usuario": "tomas",
+  "config": "secciones",
+  "fragmentos_recuperados": [
+    "guia_buenas_practicas#01",
+    "guia_buenas_practicas#13",
+    "guia_buenas_practicas#22",
+    "guia_secuencia_email#04",
+    "prompts_referencia_vp_sales#02",
+    "prompts_referencia_vp_sales#06"
+  ],
+  "estado": "ok",
+  "requiere_humano": false,
+  "salida": {
+    "categoria": "buena_practica",
+    "regla_guia": "R16",
+    "evidencia": "El mensaje utiliza la frase 'Would Tuesday at 2 p.m. ET work for a brief conversation?', que es una estructura genérica de solicitud de reunión, cayendo en los patrones prohibidos de R16 y contradiciendo la instrucción de evitar estructuras reconocibles de outbound hecho con IA.",
+    "arreglo_propuesto": "Reemplazar el cierre por uno de los CTAs permitidos en el prompt, como: 'Worth 15 minutes to see if this fits how you're building pipeline next year?'",
+    "confianza": 0.9,
+    "requiere_humano": false
+  },
+  "fuentes": [
+    {
+      "documento": "guia_buenas_practicas.md",
+      "fragmento_id": "guia_buenas_practicas#22",
+      "seccion": "R16 Lista de patrones prohibidos"
+    },
+    {
+      "documento": "prompts_referencia_vp_sales.md",
+      "fragmento_id": "prompts_referencia_vp_sales#02",
+      "seccion": "Paso 5: primer email (aceptó la conexión)"
+    }
+  ],
+  "intentos": 1,
+  "tokens_entrada": 2345,
+  "tokens_salida": 208,
+  "latencia_ms": 1252.9,
+  "costo_usd": 0.000898,
+  "modelo": "gemini-3.1-flash-lite"
+}
+
+== requiere_humano: Tomás pregunta por la ficha de Conecta, que no puede ver ==
+{
+  "pregunta": "¿Cuál es la propuesta de valor de Faro para la campaña de Conecta?",
+  "usuario": "tomas",
+  "config": "secciones",
+  "fragmentos_recuperados": [
+    "cliente_brujula_ai#03",
+    "cliente_nubaria#03",
+    "guia_buenas_practicas#02",
+    "cliente_brujula_ai#02"
+  ],
+  "estado": "ok",
+  "respuesta": null,
+  "confianza": 0.2,
+  "requiere_humano": true,
+  "fuentes": [],
+  "intentos": 1,
+  "tokens_entrada": 904,
+  "tokens_salida": 38,
+  "latencia_ms": 935.5,
+  "costo_usd": 0.000283,
+  "modelo": "gemini-3.1-flash-lite"
+}

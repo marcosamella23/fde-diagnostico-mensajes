@@ -1,0 +1,22 @@
+{
+  "pregunta": "¿Cuál es la propuesta de valor de Faro para la campaña de Conecta?",
+  "usuario": "tomas",
+  "config": "secciones",
+  "fragmentos_recuperados": [
+    "cliente_brujula_ai#03",
+    "cliente_nubaria#03",
+    "guia_buenas_practicas#02",
+    "cliente_brujula_ai#02"
+  ],
+  "estado": "ok",
+  "respuesta": null,
+  "confianza": 0.2,
+  "requiere_humano": true,
+  "fuentes": [],
+  "intentos": 1,
+  "tokens_entrada": 904,
+  "tokens_salida": 38,
+  "latencia_ms": 935.5,
+  "costo_usd": 0.000283,
+  "modelo": "gemini-3.1-flash-lite"
+}

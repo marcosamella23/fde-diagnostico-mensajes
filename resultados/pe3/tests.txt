@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/marcosamella/Proyectos/fde-diagnostico-mensajes/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/marcosamella/Proyectos/fde-diagnostico-mensajes
+plugins: anyio-4.12.1
+collecting ... collected 6 items
+
+tests/test_permisos.py::test_rol_sdr_no_recibe_documentos_restringidos_ni_en_resultados_ni_en_el_prompt PASSED [ 16%]
+tests/test_permisos.py::test_rol_sdr_diagnostico_de_un_cliente_ajeno_solo_usa_la_guia_general PASSED [ 33%]
+tests/test_permisos.py::test_rol_team_lead_ve_los_problemas_conocidos_y_todos_los_clientes PASSED [ 50%]
+tests/test_permisos.py::test_rol_producto_ve_los_problemas_conocidos PASSED [ 66%]
+tests/test_permisos.py::test_usuario_desconocido_no_recibe_nada_y_no_se_llama_al_modelo PASSED [ 83%]
+tests/test_permisos.py::test_el_filtro_de_permisos_va_dentro_de_la_consulta_a_chromadb PASSED [100%]
+
+============================== 6 passed in 0.85s ===============================

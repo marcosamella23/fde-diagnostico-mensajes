@@ -1,0 +1,48 @@
+[rag] límite de uso de embeddings; espero 30 segundos y pruebo de nuevo
+[rag] límite de uso de embeddings; espero 30 segundos y pruebo de nuevo
+Documentos en docs/: 7  |  embeddings: gemini (gemini-embedding-001)
+  - cliente_brujula_ai.md              cliente=brujula_ai  roles=sdr,team_lead,producto
+  - cliente_conecta.md                 cliente=conecta     roles=sdr,team_lead,producto
+  - cliente_nubaria.md                 cliente=nubaria     roles=sdr,team_lead,producto
+  - guia_buenas_practicas.md           cliente=todos       roles=sdr,team_lead,producto
+  - guia_secuencia_email.md            cliente=todos       roles=sdr,team_lead,producto
+  - problemas_conocidos.md             cliente=todos       roles=team_lead,producto
+  - prompts_referencia_vp_sales.md     cliente=brujula_ai  roles=sdr,team_lead,producto
+
+Configuración 'secciones' {'maximo': 1200}: 72 fragmentos en la colección fragmentos_secciones_gemini (10.1 s)
+  largo de los fragmentos: mínimo 99, promedio 376, máximo 1018 caracteres
+  cliente_brujula_ai.md                5 fragmentos
+  cliente_conecta.md                   8 fragmentos
+  cliente_nubaria.md                   8 fragmentos
+  guia_buenas_practicas.md            30 fragmentos
+  guia_secuencia_email.md              7 fragmentos
+  problemas_conocidos.md               6 fragmentos
+  prompts_referencia_vp_sales.md       8 fragmentos
+
+Configuración 'fijo' {'tamanio': 500, 'solape': 75}: 66 fragmentos en la colección fragmentos_fijo_gemini (66.1 s)
+  largo de los fragmentos: mínimo 147, promedio 477, máximo 499 caracteres
+  cliente_brujula_ai.md                5 fragmentos
+  cliente_conecta.md                   4 fragmentos
+  cliente_nubaria.md                   5 fragmentos
+  guia_buenas_practicas.md            25 fragmentos
+  guia_secuencia_email.md              8 fragmentos
+  problemas_conocidos.md               5 fragmentos
+  prompts_referencia_vp_sales.md      14 fragmentos
+
+Ejemplo de fragmento y sus metadatos:
+{
+  "fragmento_id": "guia_buenas_practicas#11",
+  "metadatos": {
+    "documento": "guia_buenas_practicas.md",
+    "seccion": "R05 Regla de frescura",
+    "cliente": "todos",
+    "roles": "sdr,team_lead,producto",
+    "rol_sdr": true,
+    "rol_team_lead": true,
+    "rol_producto": true,
+    "titulo": "Guía de buenas prácticas de email en Piloto",
+    "config": "secciones",
+    "orden": 11
+  },
+  "texto": "R05 Regla de frescura\nNo referenciar posts ni actividad de más de cinco meses. La actividad vieja hace que un buen email se sienta automatiz…"
+}
