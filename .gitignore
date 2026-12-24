@@ -10,5 +10,9 @@ venv/
 # Registros locales de cada ejecución
 registros/
 
+# Base vectorial local (se arma con python src/ingestar.py)
+chroma_db/
+.pytest_cache/
+
 # Sistema
 .DS_Store
